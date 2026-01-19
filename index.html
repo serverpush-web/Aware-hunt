@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aware Hunt | Public Opinion Surveys</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ddd;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: #2c3e50; 
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        .logo span { color: #3498db; }
+
+        /* --- ADVERTISEMENT STYLING --- */
+        .ad-wrapper {
+            background-color: #fafafa;
+            border: 1px solid #e0e0e0;
+            margin: 20px auto;
+            padding: 5px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-label {
+            font-size: 9px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .ad-wrapper img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Ad Sizes */
+        .leaderboard { max-width: 970px; min-height: 90px; margin-bottom: 30px; }
+        .sidebar-ad { width: 100%; margin-bottom: 20px; }
+        .in-quiz-ad { margin: 30px 0; border: 2px dashed #eee; padding: 15px; }
+
+        /* --- LAYOUT --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        main {
+            flex: 3;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-height: 600px;
+        }
+
+        aside {
+            flex: 1;
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .hidden { display: none !important; }
+
+        /* Home Section */
+        #home-section { text-align: center; padding-top: 20px; }
+        h1 { font-size: 2.5rem; color: #2c3e50; margin-bottom: 15px; }
+        .intro-text { font-size: 1.2rem; color: #666; margin-bottom: 40px; }
+        
+        .start-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+        .start-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Quiz Section */
+        .question-card {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .option-label:hover { background-color: #f9f9f9; }
+        .option-label input { margin-right: 15px; transform: scale(1.2); }
+
+        /* Input for Name */
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+        .name-input:focus { border-color: #3498db; }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .submit-btn:hover { background-color: #219150; }
+
+        /* Result Section */
+        #result-section { text-align: center; padding-top: 50px; }
+        .success-icon { font-size: 4rem; color: #27ae60; margin-bottom: 20px; }
+
+        .reward-btn {
+            background: linear-gradient(45deg, #f1c40f, #f39c12);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .widget h3 { border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; margin-bottom: 15px; font-size: 1rem; color: #888; text-transform: uppercase; }
+
+        /* --- VIDEO REWARD OVERLAY STYLES --- */
+        #video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-header-info {
+            width: 360px;
+            max-width: 90vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: bold;
+        }
+
+        .video-container {
+            width: 360px;
+            height: 640px;
+            max-width: 90vw;
+            max-height: 80vh; 
+            aspect-ratio: 9 / 16;
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mute-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .rewards-granted-msg {
+            color: #2ecc71;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        
+        .open-reward-btn {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.5);
+            transition: transform 0.2s;
+        }
+        .open-reward-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- POPUP MODALS (Cookies & Code) --- */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .popup-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .popup-box h2 { color: #2c3e50; margin-bottom: 15px; }
+        .popup-box p { color: #555; margin-bottom: 20px; font-size: 0.95rem; }
+        
+        .popup-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .btn-allow { background-color: #3498db; color: white; }
+        .btn-deny { background-color: #ddd; color: #555; }
+        
+        .code-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .error-msg {
+            color: red;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Loading Spinner for Redirect */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .header-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">AWARE <span>HUNT</span></div>
+            <div style="font-size: 0.9rem; color: #7f8c8d;">人民之声——意识觉醒</div>
+        </div>
+    </header>
+
+    <!-- Top Ads (Leaderboard) URL 1 - GIVEN ID TO HIDE LATER -->
+    <div id="top-ad-banner" class="ad-wrapper leaderboard">
+        <span class="ad-label">Advertisement</span>
+        <a href="#" target="_blank">
+            <img src="https://litter.catbox.moe/9jarwjzofkbl3zt1.jpg" alt="Top Banner">
+        </a>
+    </div>
+
+    <div class="container">
+        
+        <!-- Main Area -->
+        <main>
+            
+            <!-- 1. HOME VIEW -->
+            <div id="home-section">
+                <h1>We want to know what you think.</h1>
+                <p class="intro-text">Take our Consumer Preference Survey 2024. It only takes 2 minutes and helps brands serve you better.</p>
+                
+                <img src="https://litter.catbox.moe/r7hvkndzukxbmqd4.png" style="width: 80%; margin: 20px auto; display:block; border-radius:8px;" alt="Survey Graphic">
+                
+                <button class="start-btn" onclick="startQuiz()">Start Opinion &rarr;</button>
+                
+                <p style="margin-top: 30px; font-size: 0.8rem; color: #999;">点击“开始”，即表示您同意我们的服务条款。.</p>
+            </div>
+
+            <!-- 2. QUIZ VIEW (Hidden initially) -->
+            <div id="quiz-section" class="hidden">
+                <form id="opinionForm" onsubmit="submitQuiz(event)">
+                    
+                    <!-- Q0: NAME -->
+                    <div class="question-card">
+                        <div class="question-title">1. What is your Name?</div>
+                        <div class="options-group">
+                            <input type="text" class="name-input" id="respondentName" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+
+                    <!-- Q1 -->
+                    <div class="question-card">
+                        <div class="question-title">2. Which is your favourite chocolate?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="chocolate" required> Dairy Milk</label>
+                            <label class="option-label"><input type="radio" name="chocolate"> KitKat</label>
+                            <label class="option-label"><input type="radio" name="chocolate"> Five Star</label>
+                            <label class="option-label"><input type="radio" name="chocolate"> Perk</label>
+                            <label class="option-label"><input type="radio" name="chocolate"> Snickers</label>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-card">
+                        <div class="question-title">3. Which shampoo do you use?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="shampoo" required> Head & Shoulders</label>
+                            <label class="option-label"><input type="radio" name="shampoo"> Dove</label>
+                            <label class="option-label"><input type="radio" name="shampoo"> Pantene</label>
+                            <label class="option-label"><input type="radio" name="shampoo"> Sunsilk</label>
+                            <label class="option-label"><input type="radio" name="shampoo"> Clinic Plus</label>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-card">
+                        <div class="question-title">4. Which is your favourite soft drink?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="drink" required> Coca-Cola</label>
+                            <label class="option-label"><input type="radio" name="drink"> Pepsi</label>
+                            <label class="option-label"><input type="radio" name="drink"> Sprite</label>
+                            <label class="option-label"><input type="radio" name="drink"> Fanta</label>
+                            <label class="option-label"><input type="radio" name="drink"> Mountain Dew</label>
+                        </div>
+                    </div>
+
+                    <!-- MID-CONTENT AD (URL 2) -->
+                    <div class="ad-wrapper in-quiz-ad">
+                        <span class="ad-label">Sponsored Partner</span>
+                        <a href="#" target="_blank">
+                            <img src="https://litter.catbox.moe/r7hvkndzukxbmqd4.png" alt="In-Content Ad">
+                        </a>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-card">
+                        <div class="question-title">5. Which mobile brand do you use?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="mobile" required> Samsung</label>
+                            <label class="option-label"><input type="radio" name="mobile"> Apple (iPhone)</label>
+                            <label class="option-label"><input type="radio" name="mobile"> Xiaomi / Redmi</label>
+                            <label class="option-label"><input type="radio" name="mobile"> Realme</label>
+                            <label class="option-label"><input type="radio" name="mobile"> OnePlus</label>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="question-card">
+                        <div class="question-title">6. Which social media app do you use most?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="social" required> WhatsApp</label>
+                            <label class="option-label"><input type="radio" name="social"> Instagram</label>
+                            <label class="option-label"><input type="radio" name="social"> Facebook</label>
+                            <label class="option-label"><input type="radio" name="social"> YouTube</label>
+                            <label class="option-label"><input type="radio" name="social"> Snapchat</label>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="question-card">
+                        <div class="question-title">7. Which toothpaste do you use?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="toothpaste" required> Colgate</label>
+                            <label class="option-label"><input type="radio" name="toothpaste"> Pepsodent</label>
+                            <label class="option-label"><input type="radio" name="toothpaste"> Sensodyne</label>
+                            <label class="option-label"><input type="radio" name="toothpaste"> Dabur Red</label>
+                            <label class="option-label"><input type="radio" name="toothpaste"> Closeup</label>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="question-card">
+                        <div class="question-title">8. Which is your favourite ice cream flavour?</div>
+                        <div class="options-group">
+                            <label class="option-label"><input type="radio" name="icecream" required> Vanilla</label>
+                            <label class="option-label"><input type="radio" name="icecream"> Chocolate</label>
+                            <label class="option-label"><input type="radio" name="icecream"> Strawberry</label>
+                            <label class="option-label"><input type="radio" name="icecream"> Butterscotch</label>
+                            <label class="option-label"><input type="radio" name="icecream"> Mango</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">SUBMIT OPINION</button>
+                </form>
+            </div>
+
+            <!-- 3. THANK YOU VIEW (Hidden initially) -->
+            <div id="result-section" class="hidden">
+                <div class="success-icon">✓</div>
+                <h1 style="color: #27ae60;">Thank You!</h1>
+                <p class="intro-text">Your opinion has been recorded successfully.</p>
+                
+                <!-- NEW CLAIM REWARD BUTTON -->
+                <button class="reward-btn" onclick="startVideoAds()">🎁 Claim Reward</button>
+
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+                
+                <!-- Thank You Page Ad (URL 1) -->
+                <div class="ad-wrapper">
+                    <span class="ad-label">Special Offer For You</span>
+                    <a href="#" target="_blank">
+                        <img src="https://litter.catbox.moe/9jarwjzofkbl3zt1.jpg" alt="Final Ad">
+                    </a>
+                </div>
+
+                <button class="start-btn" onclick="location.reload()" style="font-size: 1rem; padding: 10px 20px; background: #95a5a6; margin-top:20px;">Return Home</button>
+            </div>
+
+        </main>
+
+        <!-- Sidebar -->
+        <aside>
+            <!-- NEW PWSAT ADVERTISEMENT -->
+            <div class="ad-wrapper sidebar-ad" style="border: 2px solid #ffcc00;">
+                <span class="ad-label">Scholarship Opportunity</span>
+                <a href="https://www.pw.live/scholarship/vidyapeeth/pwsat?utm_source=google&utm_medium=cpc&utm_campaign=PWG2-SS-SAT-Phase1-India-Google-Website-Leads-PMAX-10th-Focused-CPL-23-Dec-2025&utm_device=m&utm_network=&utm_placement=&utm_campaignid=23386699890&utm_adgroupid=&gad_source=2&gad_campaignid=23386702686&gclid=CjwKCAiAybfLBhAjEiwAI0mBBpkudV0BkQP0kUJuvYcRrldcKNvKlynQJoMYz9IDW0Q4cCCAR6ZlrxoCADAQAvD_BwE" target="_blank">
+                    <img src="https://files.catbox.moe/ssx2na.jpg" alt="PWSAT Scholarship">
+                </a>
+            </div>
+
+            <div class="widget">
+                <h3>Today's Top Polls</h3>
+                <ul style="padding-left: 20px; color: #3498db;">
+                    <li><a href="#">Best Electric Vehicle 2024?</a></li>
+                    <li><a href="#">Work from home or Office?</a></li>
+                    <li><a href="#">Cricket vs Football?</a></li>
+                </ul>
+            </div>
+
+            <!-- Sidebar Ad (URL 3) -->
+            <div class="ad-wrapper sidebar-ad">
+                <span class="ad-label">Sponsored</span>
+                <a href="#" target="_blank">
+                    <img src="https://litter.catbox.moe/qv65zc0panw0f90v.jpg" alt="Sidebar Ad">
+                </a>
+            </div>
+
+            <!-- Sticky Sidebar Ad (URL 2) -->
+            <div class="ad-wrapper sidebar-ad" style="position: sticky; top: 20px;">
+                <span class="ad-label">Partner Ad</span>
+                <a href="#" target="_blank">
+                    <img src="https://litter.catbox.moe/r7hvkndzukxbmqd4.png" alt="Sticky Ad">
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Aware Hunt. All Rights Reserved.(2026 Aware Hunt 版权所有。保留所有权利。)</p>
+    </footer>
+
+    <!-- VIDEO OVERLAY HTML -->
+    <div id="video-overlay">
+        
+        <!-- HEADER INFORMATION (OUTSIDE VIDEO) -->
+        <div class="video-header-info">
+            <div id="ad-counter">Ad 1 of 2</div>
+            <div>Time Remaining: <span id="timer-count">30</span>s</div>
+        </div>
+
+        <div class="video-container">
+            <video id="reward-video" playsinline webkit-playsinline>
+                Your browser does not support the video tag.
+            </video>
+
+            <!-- Mute Button Bottom Right (Inside Video) -->
+            <button class="mute-btn" id="mute-btn" onclick="toggleMute()">
+                🔇
+            </button>
+        </div>
+
+        <div id="reward-success" class="rewards-granted-msg">
+            REWARDS GRANTED
+            <br>
+            <button class="open-reward-btn" onclick="openCookieConsent()">Open Reward</button>
+        </div>
+    </div>
+
+    <!-- COOKIE PERMISSION POPUP -->
+    <div id="cookie-popup" class="popup-overlay">
+        <div class="popup-box">
+            <h2><span style="font-size:2rem;">🍪</span><br>Cookies Permission</h2>
+            <p>We need your permission to enable cookies for a better experience and to process your reward verification.</p>
+            <button class="popup-btn btn-allow" onclick="grantCookies()">Allow Cookies</button>
+            <button class="popup-btn btn-deny" onclick="closeCookieConsent()">Deny</button>
+        </div>
+    </div>
+
+    <!-- ENTRY CODE POPUP -->
+    <div id="code-popup" class="popup-overlay">
+        <div class="popup-box">
+            <h2>Enter Entry Code</h2>
+            <p>Please enter the verification code provided to access your reward.</p>
+            <input type="text" id="entryCodeInput" class="code-input" placeholder="Enter Code Here">
+            <div id="code-error" class="error-msg">Incorrect Code. Please try again.</div>
+            <button class="popup-btn btn-allow" style="width:100%" onclick="verifyCode()">Verify Code</button>
+        </div>
+    </div>
+
+    <!-- REDIRECT POPUP -->
+    <div id="redirect-popup" class="popup-overlay">
+        <div class="popup-box">
+            <div class="spinner"></div>
+            <h2>Redirecting Site</h2>
+            <p>Please wait while we verify your access...</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- Using type="module" to enable Firebase imports -->
+    <script type="module">
+        // Import Firebase SDKs
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Firebase Config
+        const firebaseConfig = {
+          apiKey: "AIzaSyB3_lq8-mVSgD79GtDuUIvgDzTvyfKM_tQ",
+          authDomain: "utkarshai-chat-4-6248744-993e0.firebaseapp.com",
+          databaseURL: "https://utkarshai-chat-4-6248744-993e0-default-rtdb.firebaseio.com",
+          projectId: "utkarshai-chat-4-6248744-993e0",
+          storageBucket: "utkarshai-chat-4-6248744-993e0.firebasestorage.app",
+          messagingSenderId: "461808476700",
+          appId: "1:461808476700:web:658d7b9db3c2ca5d9135d9"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Attach functions to window so they can be called from HTML onclick attributes
+        window.startQuiz = function() {
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // HIDE THE TOP AD (New Requirement)
+            document.getElementById('top-ad-banner').style.display = 'none';
+
+            // Toggle visibility
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+        }
+
+        window.submitQuiz = function(event) {
+            event.preventDefault(); // Stop page reload
+            
+            const btn = document.querySelector('.submit-btn');
+            btn.textContent = "Processing...";
+            btn.style.opacity = "0.7";
+
+            // --- GATHER FORM DATA ---
+            const name = document.getElementById('respondentName').value;
+            const chocolate = document.querySelector('input[name="chocolate"]:checked')?.parentElement.textContent.trim();
+            const shampoo = document.querySelector('input[name="shampoo"]:checked')?.parentElement.textContent.trim();
+            const drink = document.querySelector('input[name="drink"]:checked')?.parentElement.textContent.trim();
+            const mobile = document.querySelector('input[name="mobile"]:checked')?.parentElement.textContent.trim();
+            const social = document.querySelector('input[name="social"]:checked')?.parentElement.textContent.trim();
+            const toothpaste = document.querySelector('input[name="toothpaste"]:checked')?.parentElement.textContent.trim();
+            const icecream = document.querySelector('input[name="icecream"]:checked')?.parentElement.textContent.trim();
+
+            const surveyData = {
+                name: name,
+                chocolate: chocolate || "Not Answered",
+                shampoo: shampoo || "Not Answered",
+                drink: drink || "Not Answered",
+                mobile: mobile || "Not Answered",
+                social: social || "Not Answered",
+                toothpaste: toothpaste || "Not Answered",
+                icecream: icecream || "Not Answered",
+                timestamp: new Date().toISOString()
+            };
+
+            // --- SAVE TO FIREBASE ---
+            const surveyRef = ref(db, 'survey_responses');
+            const newSurveyRef = push(surveyRef);
+            
+            set(newSurveyRef, surveyData)
+            .then(() => {
+                console.log("Data saved successfully!");
+                // Proceed to next screen
+                window.scrollTo(0, 0);
+                document.getElementById('quiz-section').classList.add('hidden');
+                document.getElementById('result-section').classList.remove('hidden');
+            })
+            .catch((error) => {
+                console.error("Error saving data: ", error);
+                // Even if error, proceed so user doesn't get stuck
+                window.scrollTo(0, 0);
+                document.getElementById('quiz-section').classList.add('hidden');
+                document.getElementById('result-section').classList.remove('hidden');
+            });
+        }
+
+        /* --- VIDEO REWARD LOGIC --- */
+        let currentAd = 1;
+        let timeLeft = 30;
+        let timerInterval;
+        const videoElement = document.getElementById('reward-video');
+        const timerDisplay = document.getElementById('timer-count');
+        const adCounter = document.getElementById('ad-counter');
+        const muteBtn = document.getElementById('mute-btn');
+        const overlay = document.getElementById('video-overlay');
+        const videoHeader = document.querySelector('.video-header-info');
+        const videoContainer = document.querySelector('.video-container');
+
+        // Video URLs
+        const ad1Url = "https://files.catbox.moe/e4jkq1.mp4";
+        const ad2Url = "https://files.catbox.moe/53aoq2.mp4";
+
+        window.startVideoAds = function() {
+            // Reset state
+            currentAd = 1;
+            timeLeft = 30;
+            document.getElementById('reward-success').style.display = 'none';
+            videoContainer.style.display = 'block';
+            videoHeader.style.display = 'flex';
+            
+            // Show Overlay
+            overlay.style.display = 'flex';
+            
+            // Load Ad 1
+            playAd(ad1Url, 1);
+        }
+
+        function playAd(url, adNumber) {
+            // Update Text
+            adCounter.innerText = "Ad " + adNumber + " of 2";
+            timerDisplay.innerText = "30";
+            timeLeft = 30;
+
+            // Setup Video
+            videoElement.src = url;
+            videoElement.muted = true; // Start muted
+            muteBtn.innerText = "🔇";
+            
+            videoElement.play();
+
+            // Start Timer
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleAdEnd();
+                }
+            }, 1000);
+        }
+
+        function handleAdEnd() {
+            if (currentAd === 1) {
+                // Switch to Ad 2
+                currentAd = 2;
+                playAd(ad2Url, 2);
+            } else {
+                // Both Ads Done
+                finishAds();
+            }
+        }
+
+        function finishAds() {
+            // Hide video player and header, show success message
+            videoContainer.style.display = 'none';
+            videoHeader.style.display = 'none';
+            document.getElementById('reward-success').style.display = 'block';
+        }
+
+        window.toggleMute = function() {
+            if (videoElement.muted) {
+                videoElement.muted = false;
+                muteBtn.innerText = "🔊";
+            } else {
+                videoElement.muted = true;
+                muteBtn.innerText = "🔇";
+            }
+        }
+
+        /* --- NEW POPUP LOGIC --- */
+        
+        window.openCookieConsent = function() {
+            document.getElementById('cookie-popup').style.display = 'flex';
+        }
+
+        window.closeCookieConsent = function() {
+            document.getElementById('cookie-popup').style.display = 'none';
+        }
+
+        window.grantCookies = function() {
+            // Hide Cookie Popup
+            document.getElementById('cookie-popup').style.display = 'none';
+            // Show Code Input Popup
+            document.getElementById('code-popup').style.display = 'flex';
+        }
+
+        window.verifyCode = function() {
+            const codeInput = document.getElementById('entryCodeInput').value;
+            const correctCode = "ALA08WJ1NSGAO";
+            const errorMsg = document.getElementById('code-error');
+
+            if (codeInput.trim() === correctCode) {
+                // Correct Code
+                errorMsg.style.display = 'none';
+                document.getElementById('code-popup').style.display = 'none';
+                
+                // Show Redirecting
+                document.getElementById('redirect-popup').style.display = 'flex';
+                
+                // Wait 2 seconds then replace page
+                setTimeout(() => {
+                   replaceWithAccessDenied();
+                }, 2000);
+
+            } else {
+                // Incorrect Code
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // FUNCTION TO INJECT THE "ACCESS DENIED" HTML
+        function replaceWithAccessDenied() {
+            const deniedHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied - Security Alert</title>
+    <!-- Google Fonts for professional typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --light-red: #ffebee;
+            --text-dark: #2c3e50;
+            --text-grey: #546e7a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Icon Styling */
+        .main-icon-wrapper {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-icon {
+            font-size: 80px;
+            color: var(--primary-red);
+            animation: pulse 2s infinite;
+        }
+
+        .main-icon-shield {
+            position: absolute;
+            bottom: -5px;
+            right: -10px;
+            font-size: 35px;
+            color: var(--text-dark);
+            background: white;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-red);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .content-box {
+            text-align: left;
+            background-color: #fff;
+            padding: 10px 20px;
+        }
+
+        .highlight-warning {
+            background-color: var(--light-red);
+            color: #b71c1c;
+            padding: 15px;
+            border-left: 5px solid var(--primary-red);
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--text-grey);
+            font-size: 0.95rem;
+        }
+
+        .strong-advice {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Footer / Technical Section */
+        .tech-footer {
+            margin-top: 40px;
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .error-code {
+            color: var(--text-grey);
+            font-weight: 700;
+        }
+
+        .malware-detected {
+            color: var(--primary-red);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            padding: 5px 10px;
+            border: 1px solid #ffcdd2;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .tech-footer { flex-direction: column; text-align: center; }
+            .malware-detected { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Main Header Icon -->
+        <div class="main-icon-wrapper">
+            <i class="fa-solid fa-triangle-exclamation main-icon"></i>
+            <i class="fa-solid fa-user-shield main-icon-shield"></i>
+        </div>
+
+        <h1>Access Denied</h1>
+        <div class="subtitle">The website you have been redirected to is not verified.</div>
+
+        <div class="content-box">
+            <!-- Special Highlighted Warning -->
+            <div class="highlight-warning">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Official VLF Tec has never shared rewards through any external website.</span>
+            </div>
+
+            <p>This website may be pirated or fake. Please do not open or interact with such websites, as they can hack your device and steal your personal data, including sensitive information.</p>
+            
+            <p class="strong-advice"><i class="fa-solid fa-check-circle" style="color: green;"></i> For your safety, always use official and verified platforms only of VLF TEC Apps And  Sites</p>
+            
+            <p>If you have already opened this website, we strongly recommend closing it immediately and This VLF Site Block This Site !</p>
+            
+            <p style="margin-top: 20px; font-weight: 500; color: #333;"></p>
+        </div>
+
+        <!-- Technical Footer -->
+        <div class="tech-footer">
+            <div class="error-code">
+                Error:- Couldn't Access This Shared Key:- <span style="color:#d32f2f;">ALA08WJ1NSGAO</span>
+            </div>
+            <div class="malware-detected">
+                REASONS:- Malware Detected 
+                <i class="fa-solid fa-bug fa-lg"></i>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>`;
+            document.open();
+            document.write(deniedHTML);
+            document.close();
+        }
+    </script>
+
+</body>
+</html>
